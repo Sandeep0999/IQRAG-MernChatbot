@@ -1,0 +1,90 @@
+:root {
+  /* Light Mode Color System */
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-sidebar: #f7f8fa;
+  --color-bg-elevated: #ffffff;
+  --color-text-primary: #202124;
+  --color-text-secondary: #5f6368;
+  --color-text-muted: #80868b;
+  --color-border: #e5e7eb;
+  --color-border-strong: #d1d5db;
+  --color-accent: #4f6bed;
+  --color-accent-hover: #3f5be0;
+  --color-accent-subtle: #eef2ff;
+
+  /* Semantic Status Colors */
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+
+  /* Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-floating: 0 8px 24px -6px rgba(16, 24, 40, 0.08),
+    0 2px 6px -2px rgba(16, 24, 40, 0.04);
+
+  /* Animation Durations */
+  --duration-fast: 160ms;
+  --duration-normal: 220ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-dropdown: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Scrollbar Tokens */
+  --scrollbar-thumb: rgba(95, 99, 104, 0.25);
+  --scrollbar-thumb-hover: rgba(95, 99, 104, 0.45);
+}
+
+.dark {
+  /* Dark Mode Color System */
+  --color-bg: #131416;
+  --color-bg-sidebar: #191b1f;
+  --color-bg-secondary: #202227;
+  --color-bg-elevated: #202227;
+  --color-text-primary: #f1f3f4;
+  --color-text-secondary: #a5a9b0;
+  --color-text-muted: #7c818a;
+  --color-border: #30343b;
+  --color-border-strong: #3e434c;
+  --color-accent: #8ba4ff;
+  --color-accent-hover: #a1b6ff;
+  --color-accent-subtle: rgba(139, 164, 255, 0.14);
+
+  /* Semantic Status Colors (Dark) */
+  --color-success: #4ade80;
+  --color-success-bg: rgba(34, 197, 94, 0.12);
+  --color-success-border: rgba(74, 222, 128, 0.25);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(251, 191, 36, 0.25);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(239, 68, 68, 0.12);
+  --color-danger-border: rgba(248, 113, 113, 0.25);
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-floating: 0 10px 28px -6px rgba(0, 0, 0, 0.5),
+    0 2px 6px -2px rgba(0, 0, 0, 0.35);
+
+  /* Scrollbar Tokens */
+  --scrollbar-thumb: rgba(165, 169, 176, 0.22);
+  --scrollbar-thumb-hover: rgba(165, 169, 176, 0.4);
+}
