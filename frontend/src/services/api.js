@@ -1,7 +1,13 @@
 import axios from 'axios';
 
 const TOKEN_KEY = 'qrag-token';
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL;
+
+if (!rawApiBaseUrl && import.meta.env.PROD) {
+  console.error('[Config Error] VITE_API_BASE_URL is not set for this production build.');
+}
+
+const API_BASE_URL = (rawApiBaseUrl || 'http://localhost:5000/api').replace(/\/+$/, '');
 
 export function getStoredToken() {
   try {

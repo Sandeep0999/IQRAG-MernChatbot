@@ -46,14 +46,23 @@ function validateEnvironment() {
       );
     }
   }
+
+  if (process.env.NODE_ENV === 'production' && !process.env.CLIENT_URL) {
+    console.warn(
+      '[Startup Warning] CLIENT_URL is not set. Set CLIENT_URL to your deployed frontend URL so CORS works in production.'
+    );
+  }
 }
 
 export function createApp() {
   const app = express();
 
+  // Required behind reverse proxies (e.g., Render) so express-rate-limit reads real client IPs
+  app.set('trust proxy', 1);
+
   const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 
   app.use(
@@ -119,7 +128,7 @@ async function startServer() {
 
   const app = createApp();
   const server = app.listen(PORT, () => {
-    console.log(`!QRAG backend ("Upload. Ask. Understand.") running on http://localhost:${PORT}`);
+    console.log(`!QRAG backend ("Upload. Ask. Understand.") listening on port ${PORT}`);
   });
 
   // Allow up to 5 minutes for large PDF uploads and batch embedding generation
